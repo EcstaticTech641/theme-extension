@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>Ticket Themer</title>
+</head>
+<body>
+  <div class="container">
+    <!-- Box for the heading and body -->
+    <div class="title-box">
+      <div class="title">Extension Settings</div>
+      <div class="subtitle">Custom ticket theme settings - in development</div>
+      <div class="subtitle">Image overrides custom color if set</div>
+    </div>
+
+<!-- Domain Configuration Section -->
+<div class="domain-config-box">
+  <div class="title-box">
+    <div class="title">Domain Configuration</div>
+    <div class="subtitle">Configure which osTicket instances should use this extension</div>
+  </div>
+  
+  <div class="domain-input-section">
+    <label for="domain-input">Add osTicket Domain:</label>
+    <input type="text" id="domain-input" placeholder="e.g., helpdesk.example.com">
+    <button id="add-domain-button">Add Domain</button>
+    <p style="font-size: 0.9em; color: #666;">Note: Enter domain without http:// or https://</p>
+  </div>
+
+  <div class="domains-list-box">
+    <div class="domains-list-title">Active Domains</div>
+    <ul id="domainsList">
+      <li style="color: #999;">No custom domains added yet. Add domains to enable the extension.</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- Color Picker Section -->
+<div class="color-picker-box">
+  <label for="theme-color-picker">Pick a Theme Color:</label>
+  <input type="color" id="theme-color-picker" value="#ffffff">
+  <span id="selectedColor">#ffffff</span>
+  <button id="applyColorButton">Apply</button>
+</div>
+
+
+
+    <!-- Radio buttons to select input type -->
+    <div class="input-toggle">
+      <label>
+        <input type="radio" name="background-type" id="background-url-toggle" checked>
+        Use Background URL
+      </label>
+      <label>
+        <input type="radio" name="background-type" id="background-file-toggle">
+        Use Local File
+      </label>
+    </div>
+
+    <!-- URL Input Section -->
+    <div id="url-input-section">
+      <div class="url-selector-box">
+        <label for="background-input">Background URL:</label>
+        <input type="text" id="background-input" placeholder="Enter background URL">
+        <button id="pastebutton">Paste</button>
+        <button id="applybutton">Apply</button>
+        <button id="clearbutton">Clear</button>
+        <p>Current URL:</p>
+        <span id="currentURL">None</span>
+      </div>
+
+      <div class="example-urls-box">
+        <div class="example-urls-title">Example URLs</div>
+        <ul id="exampleURLList">
+          <!-- Example URLs will be added here -->
+        </ul>
+      </div>
+    </div>
+
+<!-- File Input Section (Initially Hidden) -->
+<div id="file-input-section" style="display: none;">
+  <input type="file" id="background-file" accept="image/*">
+  <button id="applyFileButton">Apply File</button>
+  <div id="currentImageContainer" style="margin-top: 10px;">
+    <p>Current Image:</p>
+    <img id="currentImage" src="" alt="Current Background" style="max-width: 100%; display: none;">
+  </div>
+</div>
+
+
+  <!-- Alert Box -->
+  <div id="alert-box" class="alert-box" style="display: none;">
+    <div class="alert-content">
+      <span id="alert-message">Copied to clipboard!</span>
+      <button id="alert-close" class="alert-close-button">&times;</button>
+    </div>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

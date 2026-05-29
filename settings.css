@@ -1,0 +1,283 @@
+/* Body settings */
+body {
+  width: 400px;
+  height: auto;
+  max-height: 400px;
+  font-family: Arial, sans-serif;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  margin: 0 auto; /* Center body horizontally */
+  
+  /* Background settings - diagonal stripe pattern */
+  --c1: #d4d4d4;
+  --c2: var(--selectedSecondaryColor, #ffffff); /* Dynamic secondary color */
+  
+  background:
+    repeating-linear-gradient(
+      45deg,
+      var(--c1),
+      var(--c1) 12px,
+      var(--c2) 12px,
+      var(--c2) 24px
+    );
+  background-attachment: fixed;
+}
+
+/* Main container for centering content */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Box for title and subtitle */
+.title-box {
+  background-color: #bbbbbb;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+  width: 100%; /* Ensure the box spans the full width of the container */
+}
+
+/* Title and subtitle styling */
+.title {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Box for theme selection */
+.url-selector-box {
+  background-color: #bbbbbb;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  width: 100%; /* Ensure the box spans the full width of the container */
+}
+
+
+/* Box for example URLs */
+.example-urls-box {
+  background-color: #bbbbbb;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  width: 100%; /* Ensure the box spans the full width of the container */
+}
+
+
+.example-urls-title {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+/* Example URL list */
+#exampleURLList {
+  list-style-type: none;
+  padding: 0;
+}
+
+#exampleURLList li {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+/* Button for copying URL */
+.copy-button {
+  background-color: transparent;
+  color: #7d7d7d;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 16px; /* Make the icon smaller */
+}
+
+.copy-button:hover {
+  color: #555555; /* Darker gray on hover */
+}
+
+.copy-button i {
+  margin-right: 0; /* Remove the extra margin since we don't have text */
+}
+
+#background-input {
+  min-width: 80px; /* Minimum width for the input field */
+  width: calc(100% - 100px); /* Dynamic width calculation based on container size */
+  max-width: 100%; /* Ensure it doesn't exceed the container width */
+  box-sizing: border-box; /* Ensure padding is included in the width */
+}
+
+#applybutton {
+  cursor: pointer; /* Indicate clickability */
+}
+
+
+
+/* Alert Box Styling */
+.alert-box {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background-color: #333;
+  color: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000; /* Ensure it's on top of other content */
+}
+
+.alert-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.alert-message {
+  font-size: 14px;
+}
+
+.alert-close-button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.alert-close-button:hover {
+  color: #ffdddd; /* Slightly lighter color on hover */
+}
+
+
+
+
+/* Color Picker Box */
+.color-picker-box {
+  background-color: #bbbbbb;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  width: 100%; /* Ensure the box spans the full width of the container */
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between; /* Add space between items */
+  gap: 10px; /* Add spacing between items */
+  align-items: center;
+  text-align: center;
+}
+
+.color-picker-box label {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+#theme-color-picker {
+  width: 50px;
+  height: 50px;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+#selectedColor {
+  font-size: 14px;
+  margin-top: 5px;
+  color: #333;
+}
+
+/* Domain Configuration Box */
+.domain-config-box {
+  background-color: #bbbbbb;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.domain-input-section {
+  margin-bottom: 15px;
+}
+
+.domain-input-section label {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+#domain-input {
+  width: calc(100% - 100px);
+  padding: 8px;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+  font-size: 14px;
+  border: 1px solid #888;
+  border-radius: 4px;
+}
+
+#add-domain-button {
+  background-color: #7d7d7d;
+  color: #000;
+  border: 1px solid #000;
+  padding: 8px 15px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+#add-domain-button:hover {
+  background-color: #999;
+}
+
+.domains-list-box {
+  margin-top: 15px;
+  background-color: #a5a5a5;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.domains-list-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+#domainsList {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+#domainsList li {
+  font-size: 12px;
+  padding: 6px;
+  margin-bottom: 4px;
+  background-color: #9a9a9a;
+  border-radius: 3px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.remove-domain-btn {
+  background-color: transparent;
+  color: #000;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+  margin-left: 8px;
+}
+
+.remove-domain-btn:hover {
+  color: #c00;
+}
